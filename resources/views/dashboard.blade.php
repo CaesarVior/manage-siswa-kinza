@@ -5,13 +5,7 @@
 @section('page-subtitle', 'Ringkasan data siswa yang terdaftar di sistem')
 
 @section('topbar-actions')
-    <a href="{{ route('siswa.create') }}" class="btn btn-primary">
-        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-        </svg>
-        <span class="btn-label-hide-sm">Tambah Siswa</span>
-    </a>
+    <a href="{{ route('siswa.create') }}" class="btn btn-primary">+ Tambah Siswa</a>
 @endsection
 
 @section('content')
@@ -19,18 +13,16 @@
         <div class="surface-header">
             <div>
                 <h2 class="surface-title">Siswa Terbaru</h2>
-                <p class="surface-subtitle">5 data siswa yang terakhir ditambahkan ke database</p>
+                <p class="surface-subtitle">5 data siswa terakhir yang ditambahkan</p>
             </div>
-            <a href="{{ route('siswa.index') }}" class="btn btn-secondary btn-sm">Lihat Semua Siswa</a>
+            <a href="{{ route('siswa.index') }}" class="btn btn-secondary btn-sm">Lihat Semua</a>
         </div>
 
         @if ($siswaTerbaru->isEmpty())
             <div class="empty-state">
                 <p class="empty-state-title">Belum ada data siswa</p>
-                <p class="empty-state-desc">Mulai tambahkan data siswa pertama Anda untuk mengelolanya di sini.</p>
-                <div class="empty-state-action">
-                    <a href="{{ route('siswa.create') }}" class="btn btn-primary">Tambah Siswa Pertama</a>
-                </div>
+                <p class="empty-state-desc">Tambahkan data siswa pertama untuk mulai mengelola data.</p>
+                <a href="{{ route('siswa.create') }}" class="btn btn-primary">Tambah Siswa</a>
             </div>
         @else
             <div class="table-responsive">
@@ -47,7 +39,7 @@
                     <tbody>
                         @foreach ($siswaTerbaru as $siswa)
                             <tr>
-                                <td><span class="nis-code tabular">{{ $siswa->nis }}</span></td>
+                                <td><span class="nis-code">{{ $siswa->nis }}</span></td>
                                 <td>
                                     <div class="cell-primary">{{ $siswa->nama_lengkap }}</div>
                                     <div class="cell-secondary">{{ $siswa->tempat_lahir }}, {{ $siswa->tanggal_lahir->format('d/m/Y') }}</div>
@@ -58,7 +50,7 @@
                                     </span>
                                 </td>
                                 <td>
-                                    <div class="tabular">{{ $siswa->nomor_telepon }}</div>
+                                    <div>{{ $siswa->nomor_telepon }}</div>
                                     <div class="cell-secondary">{{ $siswa->email }}</div>
                                 </td>
                                 <td>

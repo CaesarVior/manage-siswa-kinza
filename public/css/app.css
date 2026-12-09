@@ -303,23 +303,6 @@ a {
     flex-wrap: wrap;
 }
 
-.search-field {
-    position: relative;
-    flex: 1;
-    min-width: 220px;
-    max-width: 380px;
-}
-
-.search-field-icon {
-    position: absolute;
-    left: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 16px;
-    height: 16px;
-    color: #64748b;
-}
-
 .search-input,
 .filter-select,
 .form-control {
@@ -334,7 +317,9 @@ a {
 }
 
 .search-input {
-    padding-left: 34px;
+    flex: 1;
+    min-width: 220px;
+    max-width: 380px;
 }
 
 .filter-select {
